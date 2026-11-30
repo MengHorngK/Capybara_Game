@@ -193,7 +193,7 @@ async def main():
         level = new_level
         bombs.append(FallingSprite(bomb_img,gravity))
         for obj in bombs + watermelons:
-            obj.gravity += gravity
+            obj.gravity = gravity
         sound.play()
 
     #Collision Detection
@@ -213,10 +213,13 @@ async def main():
         scores = 0
         life = 5
         level = 1
+        mixer.stop()
         win_sound_played = False
         game_over_sound_played = False
         capybara.reset()
         bombs[:] = bombs[:2]
+        for obj in watermelons + bombs:
+            obj.gravity = 0.05
         for obj in watermelons+bombs+superpowers+crocodiles:
             obj.reset()
         play_background_music()
@@ -264,9 +267,9 @@ async def main():
                     scores += 1
                     eat_sound.play()
                     if scores == 10:
-                        increase_level(2,0.02,level2_sound)
+                        increase_level(2,0.07,level2_sound)
                     if scores == 20:
-                        increase_level(3,0.02,level3_sound)
+                        increase_level(3,0.08,level3_sound)
                     if scores >= 30:
                         game_state = "win"
 
