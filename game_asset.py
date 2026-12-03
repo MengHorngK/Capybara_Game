@@ -2,7 +2,7 @@ from pygame import mixer
 from sprite import *
 
 #sets the audio settings,font path and screen dimension
-pygame.mixer.pre_init(44100, -16, 2, 512)
+pygame.mixer.pre_init(44100, -16, 2, 4096)
 pygame.init()
 
 #define font type
@@ -81,7 +81,7 @@ score_icon = pygame.transform.scale(score_img, (50, 50))
 heart_img = pygame.image.load('images/heart.png').convert_alpha()
 heart_icon = pygame.transform.scale(heart_img, (40, 40))
 
-# for background music , use mixer.music and do loop -1 -> so it plays forever until game finished
+# for background music
 mixer.music.load('sound/capy_bgmusic.ogg')
 # use mixer.sound for sound effects
 eat_sound = mixer.Sound('sound/eating.ogg')

@@ -1,3 +1,4 @@
+import pygame
 import asyncio
 from game_screen import *
 from game_functions import *
@@ -55,9 +56,9 @@ async def main():
             if object_falling_collides(watermelons,capybara):
                     scores += 1
                     eat_sound.play()
-                    if scores == 10:
+                    if scores >= 10 and level < 2:
                         level = increase_level(2,0.07,level2_sound)
-                    if scores == 20:
+                    if scores >= 20 and level < 3:
                         level = increase_level(3,0.08,level3_sound)
                     if scores >= 30:
                         game_state = "win"
